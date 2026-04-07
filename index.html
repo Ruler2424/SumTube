@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cofffee | Precision in Every Pour</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables - Warm Brown Palette */
+        :root {
+            --bg-color: #F9F6F0; /* Creamy off-white */
+            --text-main: #2A1D14; /* Deep Espresso */
+            --text-muted: #5C4B3C; /* Muted Brown */
+            --accent-color: #8C5E35; /* Caramel/Mocha */
+            --hero-bg: #1A120B; /* Almost black brown */
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+        }
+        
+        h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: clamp(1rem, 1.5vw, 1.25rem);
+            color: var(--text-muted);
+            font-weight: 300;
+            max-width: 600px;
+        }
+
+        /* Navigation (Glassmorphism) */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(249, 246, 240, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(42, 29, 20, 0.05);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            background-color: #fff;
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: #fff;
+            margin-top: 2rem;
+        }
+
+        .btn-accent:hover {
+            transform: scale(1.05);
+            background-color: var(--text-main);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background-color: var(--hero-bg);
+            background-image: linear-gradient(to bottom, rgba(26, 18, 11, 0.3), var(--hero-bg)), url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--bg-color);
+            padding: 0 5%;
+        }
+
+        .hero h1 {
+            color: #fff;
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 8rem 5%;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .split-reverse {
+            direction: rtl;
+        }
+        
+        .split-reverse > * {
+            direction: ltr;
+        }
+
+        .text-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .image-container {
+            width: 100%;
+            height: 600px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(42, 29, 20, 0.1);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Banner Section */
+        .banner {
+            width: 100%;
+            height: 70vh;
+            background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax effect */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .banner-text {
+            background: rgba(249, 246, 240, 0.9);
+            padding: 4rem;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-main);
+            color: var(--bg-color);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        footer p {
+            color: rgba(249, 246, 240, 0.6);
+            margin: 0 auto;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered delays for child elements */
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .split-layout {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none; /* Simplification for mobile */
+            }
+            .image-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">Cofffee.</a>
+        <div class="nav-links">
+            <a href="#about">The Craft</a>
+            <a href="#atmosphere">Atmosphere</a>
+            <a href="#visit">Visit Us</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="reveal">Expert. Beyond the bean.</h1>
+        <p class="reveal delay-1">Experience the absolute pinnacle of roasting technology combined with artisanal perfection. Welcome to Cofffee.</p>
+        <div class="reveal delay-2">
+            <a href="#about" class="btn btn-primary">Discover the Taste</a>
+        </div>
+    </section>
+
+    <!-- Section 1: About -->
+    <section id="about" class="section">
+        <div class="split-layout">
+            <div class="text-content">
+                <h2 class="reveal">Engineered for your morning.</h2>
+                <p class="reveal delay-1">We treat coffee making like a science and an art. Sourced from volcanic highland soils, our beans are roasted in-house daily to ensure maximum freshness. No compromises. Just pure, unadulterated flavor.</p>
+                <div class="reveal delay-2">
+                    <a href="#" class="btn btn-accent">View our Menu</a>
+                </div>
+            </div>
+            <div class="image-container reveal delay-1">
+                <img src="https://images.unsplash.com/photo-1611162458324-aae1eb4129a4?q=80&w=1000&auto=format&fit=crop" alt="Pouring coffee">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Atmosphere (Reverse Split) -->
+    <section id="atmosphere" class="section">
+        <div class="split-layout split-reverse">
+            <div class="text-content">
+                <h2 class="reveal">A space to think.</h2>
+                <p class="reveal delay-1">Designed with minimalist aesthetics and acoustic perfection. Whether you are drafting your next novel, coding a startup, or just catching up with an old friend, Cofffee provides the perfect ambient environment.</p>
+            </div>
+            <div class="image-container reveal delay-1">
+                <img src="https://images.unsplash.com/photo-1525610553991-2bede1a236e2?q=80&w=1000&auto=format&fit=crop" alt="Cafe Interior">
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner Section -->
+    <section class="banner reveal">
+        <div class="banner-text">
+            <h2>Taste the difference.</h2>
+            <p style="margin: 0 auto; color: var(--text-main);">100% Arabica. Ethically Sourced. Masterfully Roasted.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="visit">
+        <h2 style="color: var(--bg-color); font-size: 2rem;">Cofffee.</h2>
+        <p>123 Espresso Lane, Brew City, NY 10001</p>
+        <p style="margin-top: 2rem; opacity: 0.5;">&copy; 2024 Cofffee Inc. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Apple-style Scroll Animations -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Function to handle the intersection of elements
+            const revealCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: Stop observing once revealed
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            };
+
+            // Observer options
+            const revealOptions = {
+                threshold: 0.15, // Triggers when 15% of the element is visible
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+
+            // Select all elements with the 'reveal' class
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(reveal => {
+                revealObserver.observe(reveal);
+            });
+
+            // Navbar slight shrink on scroll for a premium feel
+            const nav = document.querySelector('nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.style.padding = '1rem 5%';
+                    nav.style.background = 'rgba(249, 246, 240, 0.85)';
+                } else {
+                    nav.style.padding = '1.5rem 5%';
+                    nav.style.background = 'rgba(249, 246, 240, 0.7)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
