@@ -79,6 +79,12 @@
             letter-spacing: -0.05em;
             color: var(--text-main);
             text-decoration: none;
+            transition: text-shadow 0.3s ease, color 0.3s ease;
+        }
+        
+        .logo:hover {
+            color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(140, 94, 53, 0.4);
         }
 
         .nav-links {
@@ -106,7 +112,24 @@
             text-decoration: none;
             font-weight: 600;
             font-size: 1rem;
-            transition: transform 0.3s ease, background 0.3s ease;
+            transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::after {
+            left: 100%;
         }
 
         .btn-primary {
@@ -117,6 +140,7 @@
         .btn-primary:hover {
             transform: scale(1.05);
             background-color: #fff;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
         }
 
         .btn-accent {
@@ -128,15 +152,14 @@
         .btn-accent:hover {
             transform: scale(1.05);
             background-color: var(--text-main);
+            box-shadow: 0 10px 20px rgba(140, 94, 53, 0.3);
         }
 
         /* Hero Section */
         .hero {
+            position: relative;
             height: 100vh;
             background-color: var(--hero-bg);
-            background-image: linear-gradient(to bottom, rgba(26, 18, 11, 0.3), var(--hero-bg)), url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=2000&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -144,6 +167,28 @@
             text-align: center;
             color: var(--bg-color);
             padding: 0 5%;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -5%; left: -5%; right: -5%; bottom: -5%;
+            background-image: linear-gradient(to bottom, rgba(26, 18, 11, 0.3), var(--hero-bg)), url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+            animation: bgBreath 25s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgBreath {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .hero > * {
+            z-index: 1;
+            position: relative;
         }
 
         .hero h1 {
@@ -197,11 +242,115 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.7s ease;
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: transform;
         }
 
-        .image-container:hover img {
-            transform: scale(1.05);
+        /* Hanging Frame Styles */
+        .hanging-wrapper {
+            position: relative;
+            width: 100%;
+            margin-top: 60px; /* Room for strings */
+            perspective: 1200px; /* For 3D push effect */
+        }
+
+        .hanging-frame {
+            transform-origin: 50% -80px; 
+            animation: sway 6s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
+            transform-style: preserve-3d;
+        }
+
+        .hanging-wrapper:hover .hanging-frame {
+            box-shadow: 0 30px 60px rgba(140, 94, 53, 0.2), 0 0 40px rgba(140, 94, 53, 0.1);
+        }
+
+        .hanging-frame::before, .hanging-frame::after {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            width: 2px;
+            height: 80px;
+            background: linear-gradient(to top, var(--accent-color), rgba(140, 94, 53, 0.2));
+            z-index: -1;
+        }
+
+        .hanging-frame::before { left: 15%; }
+        .hanging-frame::after { right: 15%; }
+
+        .pin {
+            position: absolute;
+            top: -80px;
+            width: 10px;
+            height: 10px;
+            background: var(--text-main);
+            border-radius: 50%;
+            z-index: 10;
+            transform: translate(-50%, -50%);
+            box-shadow: 1px 3px 6px rgba(0,0,0,0.4), inset 0 0 2px rgba(255,255,255,0.4);
+        }
+
+        .pin-left { left: 15%; }
+        .pin-right { right: 15%; }
+
+        @keyframes sway {
+            0% { transform: rotate(1.5deg); }
+            100% { transform: rotate(-1.5deg); }
+        }
+
+        /* Custom Cursor styling */
+        .cursor {
+            position: fixed;
+            top: 0; left: 0;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+        }
+
+        .cursor-follower {
+            position: fixed;
+            top: 0; left: 0;
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(140, 94, 53, 0.5);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9998;
+            transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.cursor-hover .cursor {
+            width: 4px;
+            height: 4px;
+            background-color: var(--accent-color);
+        }
+        body.cursor-hover .cursor-follower {
+            width: 60px;
+            height: 60px;
+            border-color: var(--accent-color);
+            background-color: rgba(140, 94, 53, 0.05);
+        }
+        
+        @media (pointer: fine) {
+            body, a, button, .btn {
+                cursor: none;
+            }
+        }
+        
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--accent-color);
+            z-index: 1001;
+            transition: width 0.1s ease-out;
         }
 
         /* Banner Section */
@@ -271,6 +420,7 @@
     </style>
 </head>
 <body>
+    <div class="scroll-progress"></div>
 
     <!-- Navigation -->
     <nav>
@@ -301,8 +451,12 @@
                     <a href="#" class="btn btn-accent">View our Menu</a>
                 </div>
             </div>
-            <div class="image-container reveal delay-1">
-                <img src="https://images.unsplash.com/photo-1611162458324-aae1eb4129a4?q=80&w=1000&auto=format&fit=crop" alt="Pouring coffee">
+            <div class="hanging-wrapper reveal delay-1">
+                <div class="pin pin-left"></div>
+                <div class="pin pin-right"></div>
+                <div class="image-container hanging-frame">
+                    <img src="https://images.unsplash.com/photo-1611162458324-aae1eb4129a4?q=80&w=1000&auto=format&fit=crop" alt="Pouring coffee">
+                </div>
             </div>
         </div>
     </section>
@@ -314,8 +468,12 @@
                 <h2 class="reveal">A space to think.</h2>
                 <p class="reveal delay-1">Designed with minimalist aesthetics and acoustic perfection. Whether you are drafting your next novel, coding a startup, or just catching up with an old friend, Cofffee provides the perfect ambient environment.</p>
             </div>
-            <div class="image-container reveal delay-1">
-                <img src="https://images.unsplash.com/photo-1525610553991-2bede1a236e2?q=80&w=1000&auto=format&fit=crop" alt="Cafe Interior">
+            <div class="hanging-wrapper reveal delay-1">
+                <div class="pin pin-left"></div>
+                <div class="pin pin-right"></div>
+                <div class="image-container hanging-frame">
+                    <img src="https://images.unsplash.com/photo-1525610553991-2bede1a236e2?q=80&w=1000&auto=format&fit=crop" alt="Cafe Interior">
+                </div>
             </div>
         </div>
     </section>
@@ -373,6 +531,85 @@
                     nav.style.padding = '1.5rem 5%';
                     nav.style.background = 'rgba(249, 246, 240, 0.7)';
                 }
+            });
+
+            // --- ALL NEW ALIVE ANIMATIONS ---
+            
+            // Scroll Progress Bar
+            const progressBar = document.querySelector('.scroll-progress');
+            window.addEventListener('scroll', () => {
+                const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (window.scrollY / windowHeight) * 100;
+                progressBar.style.width = `${scrolled}%`;
+            });
+
+            // 1. Custom Cursor
+            if (window.matchMedia("(pointer: fine)").matches) {
+                const cursor = document.createElement('div');
+                cursor.classList.add('cursor');
+                const follower = document.createElement('div');
+                follower.classList.add('cursor-follower');
+                document.body.appendChild(cursor);
+                document.body.appendChild(follower);
+
+                let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+
+                window.addEventListener('mousemove', (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                    cursor.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+                });
+
+                const lerp = (a, b, n) => (1 - n) * a + n * b;
+                const animateCursor = () => {
+                    followerX = lerp(followerX, mouseX, 0.15);
+                    followerY = lerp(followerY, mouseY, 0.15);
+                    follower.style.transform = `translate(${followerX}px, ${followerY}px)`;
+                    requestAnimationFrame(animateCursor);
+                };
+                animateCursor();
+
+                const hoverElements = document.querySelectorAll('a, button, .btn');
+                hoverElements.forEach(el => {
+                    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+                    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+                });
+            }
+
+            // 2. 3D Magnetic & Hanging effect for image containers
+            const hangingWrappers = document.querySelectorAll('.hanging-wrapper');
+            hangingWrappers.forEach(wrapper => {
+                const frame = wrapper.querySelector('.hanging-frame');
+                const img = frame.querySelector('img');
+                let timeoutId = null;
+
+                wrapper.addEventListener('mousemove', (e) => {
+                    frame.style.animation = 'none'; // Pause CSS sway
+                    
+                    const rect = wrapper.getBoundingClientRect();
+                    const x = e.clientX - rect.left; 
+                    const y = e.clientY - rect.top; 
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    // Push the frame from the top origin. Mouse at bottom pushes frame back.
+                    const rotateX = ((y - centerY) / centerY) * -12; 
+                    const rotateY = ((x - centerX) / centerX) * 8; 
+                    
+                    frame.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+                    img.style.transform = `scale(1.05)`; // Still zoom slightly
+                });
+                
+                wrapper.addEventListener('mouseleave', () => {
+                    frame.style.transform = `rotateX(0deg) rotateY(0deg) translateZ(0)`;
+                    img.style.transform = `scale(1)`;
+                    
+                    // After transition returns to 0, resume the CSS sway
+                    clearTimeout(timeoutId);
+                    timeoutId = setTimeout(() => {
+                        frame.style.animation = '';
+                    }, 500); 
+                });
             });
         });
     </script>
